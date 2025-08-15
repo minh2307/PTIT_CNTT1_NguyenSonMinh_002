@@ -125,13 +125,9 @@ class Library {
     //   }, 0);
     // }
     listMemberLoans(memberId) {
-        let a = this.loans.find((e) => e.member.memberId === memberId);
-        if (!a) {
-            alert("Không tìm thấy khách hàng nào có id đã mượn tài liệu");
-        }
-        else {
-            a.getDetails();
-        }
+        this.loans
+            .filter((l) => l.member.memberId === memberId && !l.isReturned)
+            .forEach((l) => console.log(l.getDetails()));
     }
     updateItemTitle(itemId, newTitle) {
         const index = this.items.findIndex((i) => i.id === itemId);
@@ -195,6 +191,7 @@ do {
             break;
         case 6:
             let itId = Number(prompt("Nhâp vào id "));
+            library.listMemberLoans(itId);
             break;
         case 7:
             break;
